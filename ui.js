@@ -40,7 +40,7 @@ function render({ specialties, bookings }) {
   );
   const items = bookings.map((b) => {
     const item = el("li", "", { className: "card" });
-    const cancel = el("button", "Cancel", { type: "button", className: "cta ghost" });
+    const cancel = el("button", "Cancel", { type: "button", className: "btn ghost" });
     cancel.addEventListener("click", () => {
       const result = cancelAppointment(b.code);
       $("message").textContent = result.ok ? `Appointment ${b.code} cancelled.` : result.reason;

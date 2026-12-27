@@ -1,49 +1,82 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marisol Demo Polyclinic: book a visit</title>
-  <meta name="description" content="A fictional polyclinic in Panama where you can book a visit yourself or ask an in-browser assistant. Demo data only.">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marisol Polyclinic: book a visit or ask for one</title>
+<meta name="description" content="A fictional polyclinic where you book a visit yourself or ask an in-browser assistant. Demo data only.">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#book">Skip to booking</a>
-  <p class="notice">Demo: this clinic is fictional. Do not enter real health data.</p>
-  <nav class="bar" aria-label="Main">
-    <strong>Marisol Polyclinic</strong>
-    <span><a href="#book">Book</a> <a href="#assistant">Assistant</a></span>
-  </nav>
-  <main>
-    <div class="hero">
-      <div>
-        <h1>Book a clinic visit, or just ask for one</h1>
-        <p>Pick a time yourself, or tell the assistant what you need. It asks you before it books anything.</p>
-        <p class="actions"><a class="cta" href="#book">Pick a time</a> <a class="cta ghost" href="#assistant">Ask the assistant</a></p>
-      </div>
-      <aside class="card" aria-labelledby="next-title">
-        <h2 id="next-title">Next free times</h2>
-        <ul id="next"></ul>
-      </aside>
-    </div>
+<a class="skip" href="#book">Skip to booking</a>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <strong class="brand"><span aria-hidden="true">✚</span> Marisol</strong>
+  <span class="links"><a href="#why">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a></span>
+  <span><a href="#assistant" class="quiet">Assistant</a> <a class="btn" href="#book">Book a visit</a></span>
+</div></nav>
+<main>
+<div class="wrap split hero">
+  <div>
+    <p class="eyebrow">Fictional demo clinic</p>
+    <h1>Just <em>ask</em>, and your visit is ready.</h1>
+    <p class="lead">Book it yourself or tell the assistant.<br>It confirms with you first.</p>
+    <p class="muted">Two agent networks run in your browser: one for the clinic and one for a separate sample lab.</p>
+    <p><a class="btn" href="#book">Book a visit</a> <a class="btn ghost" href="#assistant">Ask the assistant</a></p>
+  </div>
+  <div>
+    <svg class="art" viewBox="0 0 420 300" role="img" aria-label="Layers: the page, its agents and the sample lab">
+      <g fill="var(--card)" stroke="var(--accent)" stroke-width="1.6">
+        <path d="M150 190l120 50-120 50-120-50z"/><path d="M150 120l120 50-120 50-120-50z"/><path d="M150 50l120 50-120 50-120-50z"/>
+        <path d="M110 92l40-17 40 17-40 17zM285 100h50M285 170h50M285 240h50" />
+      </g>
+      <g font-family="ui-monospace,monospace" font-size="13" fill="var(--text)"><text x="342" y="104">page</text><text x="342" y="174">agents</text><text x="342" y="244">lab site</text></g>
+    </svg>
+    <p class="pills"><span class="on">01 Ask</span><span>02 Check</span><span>03 Confirm</span><span>04 Booked</span></p>
+  </div>
+</div>
+<div class="strip"><div class="wrap"><span>agentic-web runtime</span><span>OpenRouter</span><span>Nemotron</span><span>GitHub Pages</span><span>Netlify</span></div></div>
 
-    <section id="book" aria-labelledby="book-title">
-      <h2 id="book-title">Book an appointment</h2>
-      <form id="booking">
-        <fieldset><legend>1. Choose a service</legend><div id="specialties" class="cards"></div></fieldset>
-        <fieldset><legend>2. Choose a day and time</legend><label>Day <select id="day"></select></label><div id="times" class="chips"></div></fieldset>
-        <fieldset><legend>3. Confirm</legend><label>Your name <input id="name" required minlength="2" maxlength="60" autocomplete="off"></label><button class="cta">Book appointment</button></fieldset>
-      </form>
+<section id="why" class="wrap">
+  <div class="head"><h2>One page that <em>does the work.</em></h2><p>No phone queue and no app server. The same functions serve the buttons and the agents.</p></div>
+  <div class="bento">
+    <article class="wide"><b>◷</b><h3>Live free times</h3><p>The assistant reads the same schedule you see.</p></article>
+    <article><b>✓</b><h3>You confirm</h3><p>Nothing is booked or cancelled without your yes.</p></article>
+    <article><b>⇄</b><h3>Asks the lab</h3><p>Only after you allow the question.</p></article>
+    <article><b>⚿</b><h3>Your key</h3><p>The lab never receives it.</p></article>
+    <article class="wide"><b>◇</b><h3>Invented data</h3><p>Doctors, times and prices are made up. Enter no health data.</p></article>
+  </div>
+</section>
+
+<div class="band"><section class="wrap" aria-labelledby="svc">
+  <div class="head"><h2 id="svc">Care for <em>every visit.</em></h2><p>Filter the demo services.</p></div>
+  <div class="tabs">
+    <label><input type="radio" name="f" id="f-all" checked> All <small>4</small></label>
+    <label><input type="radio" name="f" id="f-doc"> Consultations <small>3</small></label>
+    <label><input type="radio" name="f" id="f-lab"> Lab <small>1</small></label>
+  </div>
+  <div class="catalog">
+    <article class="doc"><b>♡</b><small>Dr. Luis Sample</small><h3>cardiology</h3><p>Mon and Wed. $60.</p></article>
+    <article class="doc"><b>☺</b><small>Dr. Carla Example</small><h3>pediatrics</h3><p>Tue and Thu. $40.</p></article>
+    <article class="doc"><b>✚</b><small>Dr. Ana Demo</small><h3>general-medicine</h3><p>Mon to Fri. $25.</p></article>
+    <article class="lab"><b>⚗</b><small>Lab desk</small><h3>sample-collection</h3><p>Mon to Sat. Visit $18.</p></article>
+  </div>
+</section></div>
+
+<section id="how" class="wrap">
+  <div class="head"><h2>Book in <em>three steps.</em></h2><p>Or let the assistant do them with you.</p></div>
+  <div class="split top">
+    <form id="booking">
+      <fieldset><legend><code>01</code> Service</legend><div id="specialties" class="choices"></div></fieldset>
+      <fieldset><legend><code>02</code> Day and time</legend><label>Day <select id="day"></select></label><div id="times" class="choices"></div></fieldset>
+      <fieldset><legend><code>03</code> Confirm</legend><label>Your name <input id="name" required minlength="2" maxlength="60" autocomplete="off"></label><button class="btn">Book appointment</button></fieldset>
       <p id="message" role="status"></p>
-    </section>
-
-    <section aria-labelledby="mine-title">
-      <h2 id="mine-title">Your appointments</h2>
-      <p class="muted">They stay only while this page is open.</p>
-      <ul id="bookings"></ul>
-    </section>
+    </form>
+    <aside class="terminal"><h3>next free times</h3><ul id="next"></ul><h3>your appointments</h3><ul id="bookings"></ul></aside>
+  </div>
+</section>
+<div class="wrap">
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-  <h2 id="assistant-heading">Ask the clinic assistant</h2>
+  <h2 id="assistant-heading">Ask the clinic <em>assistant.</em></h2>
   <p>Ask about fees and free times, or have it book for you.</p>
   <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
   <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
@@ -56,14 +89,20 @@
     <div data-ns-slot="settings"></div>
   </div>
 </section>
-    <section aria-labelledby="faq-title">
-      <h2 id="faq-title">Questions</h2>
-      <details><summary>How do I prepare for a lab test?</summary><p>Ask the assistant. With your permission, it asks Sample Lab, a separate fictional site.</p></details>
-      <details><summary>What does the assistant send?</summary><p>Your messages and page data go to the model provider you choose. Sample Lab gets a question only if you allow it.</p></details>
-      <details><summary>Is any of this real?</summary><p>No. Doctors, times and prices are invented.</p></details>
-    </section>
-  </main>
-  <script type="module" src="ui.js"></script>
-  <script type="module" src="site.js"></script>
+</div>
+<section id="faq" class="wrap">
+  <div class="head"><h2>Answers to your <em>questions</em></h2><p>Everything here is a demo.</p></div>
+  <details open><summary>Is any of this real?</summary><p>No. The clinic, lab, doctors and prices are invented.</p></details>
+  <details><summary>Do I need an account?</summary><p>Booking needs none. The assistant needs a model provider key or an OpenRouter sign-in.</p></details>
+  <details><summary>What does the assistant send?</summary><p>Your messages and page data go to the model provider you choose.</p></details>
+  <details><summary>What goes to Sample Lab?</summary><p>One question, only if you allow it.</p></details>
+  <details><summary>Are bookings saved?</summary><p>Only while the page stays open.</p></details>
+  <details><summary>How do I prepare for a test?</summary><p>Ask the assistant and allow it to contact Sample Lab.</p></details>
+</section>
+<div class="cta"><h2><em>Ask once,</em> arrive prepared.</h2><p>Try the demo in your browser.</p><a class="btn" href="#book">Book a visit</a> <a class="btn ghost" href="#assistant">Ask the assistant</a></div>
+</main>
+<footer class="wrap"><strong class="brand">✚ Marisol</strong><p class="muted">A fictional polyclinic built for the Open Agentic Web Challenge.</p><p><a href="#why">Features</a> · <a href="#book">Booking</a> · <a href="#faq">FAQ</a> · <a href="https://github.com/MarianC-programing/policlinica-marisol">Source code</a></p></footer>
+<script type="module" src="ui.js"></script>
+<script type="module" src="site.js"></script>
 </body>
 </html>

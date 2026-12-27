@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "marisol_clinic",
+      "front_man": "reception",
+      "aliases": [
+        "marisol_clinic",
+        "reception"
+      ],
+      "url": "marisol_clinic"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

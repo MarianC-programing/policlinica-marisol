@@ -3,30 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marisol Demo Polyclinic</title>
+  <title>Marisol Demo Polyclinic: book a visit</title>
+  <meta name="description" content="A fictional polyclinic in Panama where you can book a visit yourself or ask an in-browser assistant. Demo data only.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <h1>Marisol Demo Polyclinic</h1>
-    <p>A fictional clinic in Panama. Every name, time and price is invented. Do not enter real health data.</p>
-  </header>
+  <a class="skip" href="#book">Skip to booking</a>
+  <p class="notice">Demo: this clinic is fictional. Do not enter real health data.</p>
+  <nav class="bar" aria-label="Main">
+    <strong>Marisol Polyclinic</strong>
+    <span><a href="#book">Book</a> <a href="#assistant">Assistant</a></span>
+  </nav>
   <main>
-    <section aria-labelledby="book-title">
+    <div class="hero">
+      <div>
+        <h1>Book a clinic visit, or just ask for one</h1>
+        <p>Pick a time yourself, or tell the assistant what you need. It asks you before it books anything.</p>
+        <p class="actions"><a class="cta" href="#book">Pick a time</a> <a class="cta ghost" href="#assistant">Ask the assistant</a></p>
+      </div>
+      <aside class="card" aria-labelledby="next-title">
+        <h2 id="next-title">Next free times</h2>
+        <ul id="next"></ul>
+      </aside>
+    </div>
+
+    <section id="book" aria-labelledby="book-title">
       <h2 id="book-title">Book an appointment</h2>
       <form id="booking">
-        <label>Specialty <select id="specialty"></select></label>
-        <label>Time <select id="slot" required></select></label>
-        <label>Your name <input id="name" required minlength="2" maxlength="60" autocomplete="off"></label>
-        <button>Book</button>
+        <fieldset><legend>1. Choose a service</legend><div id="specialties" class="cards"></div></fieldset>
+        <fieldset><legend>2. Choose a day and time</legend><label>Day <select id="day"></select></label><div id="times" class="chips"></div></fieldset>
+        <fieldset><legend>3. Confirm</legend><label>Your name <input id="name" required minlength="2" maxlength="60" autocomplete="off"></label><button class="cta">Book appointment</button></fieldset>
       </form>
       <p id="message" role="status"></p>
     </section>
+
     <section aria-labelledby="mine-title">
       <h2 id="mine-title">Your appointments</h2>
+      <p class="muted">They stay only while this page is open.</p>
       <ul id="bookings"></ul>
     </section>
-
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
   <h2 id="assistant-heading">Ask the clinic assistant</h2>
   <p>Ask about fees and free times, or have it book for you.</p>
@@ -41,6 +56,12 @@
     <div data-ns-slot="settings"></div>
   </div>
 </section>
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details><summary>How do I prepare for a lab test?</summary><p>Ask the assistant. With your permission, it asks Sample Lab, a separate fictional site.</p></details>
+      <details><summary>What does the assistant send?</summary><p>Your messages and page data go to the model provider you choose. Sample Lab gets a question only if you allow it.</p></details>
+      <details><summary>Is any of this real?</summary><p>No. Doctors, times and prices are invented.</p></details>
+    </section>
   </main>
   <script type="module" src="ui.js"></script>
   <script type="module" src="site.js"></script>

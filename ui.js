@@ -64,3 +64,12 @@ $("booking").addEventListener("submit", (event) => {
 
 subscribe(render);
 render(getState());
+
+for (const button of document.querySelectorAll("[data-prompt]")) {
+  button.addEventListener("click", () => {
+    const input = $("ns-input");
+    if (!input) return;
+    input.value = button.dataset.prompt;
+    input.focus();
+  });
+}

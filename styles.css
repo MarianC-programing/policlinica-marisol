@@ -164,3 +164,36 @@ body > dialog button { margin-right: 8px; }
 
 #assistant { --ns-primary: #5b45e0; --ns-accent: #5b45e0; }
 #agent-app { color-scheme: light; background: #fff; color: #141320; border-radius: 16px; padding: .75rem; }
+
+/* Assistant: one centred chat card */
+.chatband{background:var(--band);padding-bottom:1rem}
+.prompts{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding-top:2.5rem}
+.prompts button{min-height:44px;padding:.4rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;cursor:pointer}
+.prompts button:hover{border-color:var(--accent)}
+#assistant{max-width:48rem;margin:0 auto;padding-block:1.5rem 2rem}
+#assistant>h2{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.5rem}
+#assistant>p{text-align:center;color:var(--muted);font-size:.85rem;margin:.25rem 0}
+#agent-app#agent-app{border:1px solid var(--line);border-radius:24px;padding:1rem;margin-top:1.25rem}
+#agent-app .assistant-panels{display:flex;flex-direction:column;gap:.75rem}
+#agent-app .assistant-panels>div{width:100%;min-width:0}
+#agent-app .ns-chat{border:0;box-shadow:none}
+#agent-app .ns-action-status,#agent-app .ns-agents h3,#agent-app #ns-status{display:none}
+#agent-app .ns-agents{border:0;padding:0;background:none}
+#agent-app #ns-anodes{display:flex;flex-wrap:wrap;gap:.5rem}
+#agent-app .ns-anode{flex:1 1 14rem;margin:0;border-radius:999px;overflow:hidden}
+#agent-app .ns-msgs{height:22rem;min-height:0;background:#f7f6fc;border-radius:16px;padding:1rem}
+#agent-app .ns-msg{border-radius:18px}
+#agent-app .ns-inputbar{display:flex;gap:.5rem;border:0;padding:.75rem 0 0}
+#agent-app #ns-input{flex:1;min-width:0;min-height:48px;border-radius:999px;padding-inline:1.2rem}
+#agent-app #ns-send,#agent-app #ns-newchat{border-radius:999px;min-height:48px}
+#agent-app .ns-settings{border:1px solid #e8e7ee;border-radius:16px;padding:.75rem 1rem;margin-top:.75rem}
+#agent-app .ns-key-help,#agent-app .ns-otari-key,#agent-app #ns-connect-otari,#agent-app #ns-connect-otari-eu,#agent-app .ns-start-actions span{display:none}
+#agent-app #ns-connect-openrouter{border-radius:999px;min-height:44px}
+/* Steps */
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.flow li{background:var(--card);padding:1.5rem}.flow code{color:var(--accent)}.flow p{color:var(--muted);margin:0}
+.prompts{padding:0 1rem 1.5rem}.chatband{padding-top:1.5rem}
+#agent-app .ns-msgs{height:18rem}#agent-app .ns-inputbar{padding:.75rem 4px 4px}
+#agent-app summary::after{content:none}
+#agent-app .ns-settings-body>.ns-hint:not(#ns-profile-hint),#agent-app #ns-profile-hint.warn{display:none}
+#agent-app #ns-apply,#agent-app #ns-connect-openrouter{border-radius:999px;min-height:44px;padding-inline:1.2rem}

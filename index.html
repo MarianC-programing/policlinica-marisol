@@ -11,7 +11,7 @@
 <a class="skip" href="#book">Skip to booking</a>
 <nav class="nav" aria-label="Main"><div class="wrap">
   <strong class="brand"><span aria-hidden="true">✚</span> Marisol</strong>
-  <span class="links"><a href="#why">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a></span>
+  <span class="links"><a href="#why">How it works</a><a href="#how">Booking</a><a href="#faq">FAQ</a></span>
   <span><a href="#assistant" class="quiet">Assistant</a> <a class="btn" href="#book">Book a visit</a></span>
 </div></nav>
 <main>
@@ -34,47 +34,7 @@
     <p class="pills"><span class="on">01 Ask</span><span>02 Check</span><span>03 Confirm</span><span>04 Booked</span></p>
   </div>
 </div>
-<div class="strip"><div class="wrap"><span>agentic-web runtime</span><span>OpenRouter</span><span>Nemotron</span><span>GitHub Pages</span><span>Netlify</span></div></div>
-
-<section id="why" class="wrap">
-  <div class="head"><h2>One page that <em>does the work.</em></h2><p>No phone queue and no app server. The same functions serve the buttons and the agents.</p></div>
-  <div class="bento">
-    <article class="wide"><b>◷</b><h3>Live free times</h3><p>The assistant reads the same schedule you see.</p></article>
-    <article><b>✓</b><h3>You confirm</h3><p>Nothing is booked or cancelled without your yes.</p></article>
-    <article><b>⇄</b><h3>Asks the lab</h3><p>Only after you allow the question.</p></article>
-    <article><b>⚿</b><h3>Your key</h3><p>The lab never receives it.</p></article>
-    <article class="wide"><b>◇</b><h3>Invented data</h3><p>Doctors, times and prices are made up. Enter no health data.</p></article>
-  </div>
-</section>
-
-<div class="band"><section class="wrap" aria-labelledby="svc">
-  <div class="head"><h2 id="svc">Care for <em>every visit.</em></h2><p>Filter the demo services.</p></div>
-  <div class="tabs">
-    <label><input type="radio" name="f" id="f-all" checked> All <small>4</small></label>
-    <label><input type="radio" name="f" id="f-doc"> Consultations <small>3</small></label>
-    <label><input type="radio" name="f" id="f-lab"> Lab <small>1</small></label>
-  </div>
-  <div class="catalog">
-    <article class="doc"><b>♡</b><small>Dr. Luis Sample</small><h3>cardiology</h3><p>Mon and Wed. $60.</p></article>
-    <article class="doc"><b>☺</b><small>Dr. Carla Example</small><h3>pediatrics</h3><p>Tue and Thu. $40.</p></article>
-    <article class="doc"><b>✚</b><small>Dr. Ana Demo</small><h3>general-medicine</h3><p>Mon to Fri. $25.</p></article>
-    <article class="lab"><b>⚗</b><small>Lab desk</small><h3>sample-collection</h3><p>Mon to Sat. Visit $18.</p></article>
-  </div>
-</section></div>
-
-<section id="how" class="wrap">
-  <div class="head"><h2>Book in <em>three steps.</em></h2><p>Or let the assistant do them with you.</p></div>
-  <div class="split top">
-    <form id="booking">
-      <fieldset><legend><code>01</code> Service</legend><div id="specialties" class="choices"></div></fieldset>
-      <fieldset><legend><code>02</code> Day and time</legend><label>Day <select id="day"></select></label><div id="times" class="choices"></div></fieldset>
-      <fieldset><legend><code>03</code> Confirm</legend><label>Your name <input id="name" required minlength="2" maxlength="60" autocomplete="off"></label><button class="btn">Book appointment</button></fieldset>
-      <p id="message" role="status"></p>
-    </form>
-    <aside class="terminal"><h3>next free times</h3><ul id="next"></ul><h3>your appointments</h3><ul id="bookings"></ul></aside>
-  </div>
-</section>
-<div class="wrap">
+<div class="chatband"><div class="wrap chatwrap">
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
   <h2 id="assistant-heading">Ask the clinic <em>assistant.</em></h2>
   <p>Ask about fees and free times, or have it book for you.</p>
@@ -90,6 +50,23 @@
   </div>
 </section>
 </div>
+<div class="wrap prompts"><button type="button" data-prompt="How do I prepare for a lipid panel?">How do I prepare for a lipid panel?</button><button type="button" data-prompt="Book a lab visit for Monday morning">Book a lab visit for Monday morning</button><button type="button" data-prompt="How much is cardiology?">How much is cardiology?</button></div></div>
+<section id="how" class="wrap">
+  <div class="head"><h2>Book in <em>three steps.</em></h2><p>Or let the assistant do them with you.</p></div>
+  <div class="split top">
+    <form id="booking">
+      <fieldset><legend><code>01</code> Service</legend><div id="specialties" class="choices"></div></fieldset>
+      <fieldset><legend><code>02</code> Day and time</legend><label>Day <select id="day"></select></label><div id="times" class="choices"></div></fieldset>
+      <fieldset><legend><code>03</code> Confirm</legend><label>Your name <input id="name" required minlength="2" maxlength="60" autocomplete="off"></label><button class="btn">Book appointment</button></fieldset>
+      <p id="message" role="status"></p>
+    </form>
+    <aside class="terminal"><h3>next free times</h3><ul id="next"></ul><h3>your appointments</h3><ul id="bookings"></ul></aside>
+  </div>
+</section>
+<section id="why" class="wrap">
+  <div class="head"><h2>Two sites, <em>one answer.</em></h2><p>The lab is a separate website with its own agent.</p></div>
+  <ol class="flow"><li><code>01</code><h3>You ask</h3><p>The clinic agent reads its own schedule.</p></li><li><code>02</code><h3>You allow</h3><p>You see the question before it leaves for Sample Lab.</p></li><li><code>03</code><h3>You confirm</h3><p>Nothing is booked without your yes.</p></li></ol>
+</section>
 <section id="faq" class="wrap">
   <div class="head"><h2>Answers to your <em>questions</em></h2><p>Everything here is a demo.</p></div>
   <details open><summary>Is any of this real?</summary><p>No. The clinic, lab, doctors and prices are invented.</p></details>
@@ -99,7 +76,6 @@
   <details><summary>Are bookings saved?</summary><p>Only while the page stays open.</p></details>
   <details><summary>How do I prepare for a test?</summary><p>Ask the assistant and allow it to contact Sample Lab.</p></details>
 </section>
-<div class="cta"><h2><em>Ask once,</em> arrive prepared.</h2><p>Try the demo in your browser.</p><a class="btn" href="#book">Book a visit</a> <a class="btn ghost" href="#assistant">Ask the assistant</a></div>
 </main>
 <footer class="wrap"><strong class="brand">✚ Marisol</strong><p class="muted">A fictional polyclinic built for the Open Agentic Web Challenge.</p><p><a href="#why">Features</a> · <a href="#book">Booking</a> · <a href="#faq">FAQ</a> · <a href="https://github.com/MarianC-programing/policlinica-marisol">Source code</a></p></footer>
 <script type="module" src="ui.js"></script>

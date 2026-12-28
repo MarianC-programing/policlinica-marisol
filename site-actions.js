@@ -1,6 +1,7 @@
 import { getState, listSlots, checkBooking, bookAppointment, cancelAppointment } from "./app.js";
 import { SPECIALTIES } from "./data.js";
 
+const withoutName = ({ patientName, ...booking }) => booking;
 const object = (properties, required = []) => ({ type: "object", additionalProperties: false, properties, required });
 
 export function registerActions(actions) {
@@ -11,6 +12,7 @@ export function registerActions(actions) {
     inputSchema: object({ specialty: { type: "string", enum: SPECIALTIES.map((s) => s.id) }, date: { type: "string", description: "YYYY-MM-DD" } }),
     execute: ({ specialty, date } = {}) => ({
       ...getState(),
+      bookings: getState().bookings.map(withoutName),
       today: new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10),
       freeTimes: listSlots(specialty).filter((s) => !date || s.date === date).slice(0, 20),
     }),
@@ -27,7 +29,10 @@ export function registerActions(actions) {
       },
       ["slotId", "patientName", "expectedVersion"],
     ),
-    execute: ({ expectedVersion, ...request }) => bookAppointment(request, expectedVersion),
+    execute: ({ expectedVersion, ...request }) => {
+      const result = bookAppointment(request, expectedVersion);
+      return result.ok ? { ...result, booking: withoutName(result.booking) } : result;
+    },
   });
   actions.register({
     name: "cancel_appointment",

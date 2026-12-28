@@ -197,3 +197,4 @@ body > dialog button { margin-right: 8px; }
 #agent-app summary::after{content:none}
 #agent-app .ns-settings-body>.ns-hint:not(#ns-profile-hint),#agent-app #ns-profile-hint.warn{display:none}
 #agent-app #ns-apply,#agent-app #ns-connect-openrouter{border-radius:999px;min-height:44px;padding-inline:1.2rem}
+@media(max-width:36rem){#agent-app .ns-inputbar{flex-wrap:wrap}#agent-app #ns-input{flex:1 0 100%}#agent-app #ns-send,#agent-app #ns-newchat{flex:1}}

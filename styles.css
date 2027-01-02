@@ -229,3 +229,4 @@ body > dialog button { margin-right: 8px; }
 #agent-app#agent-app .ns-anode *,#agent-app#agent-app .ns-settings *:not(button){color:#e5e5ea}
 #agent-app#agent-app .ns-settings input,#agent-app#agent-app .ns-settings select,#agent-app#agent-app .ns-settings textarea{background:#2c2c2e;border:1px solid #3a3a3c;color:#fff}
 #agent-app#agent-app .ns-settings a{color:#5eb1ff}
+#agent-app#agent-app .ns-chat,#agent-app#agent-app .assistant-panels>div:first-child{background:#000}#agent-app#agent-app summary{background:transparent;color:#e5e5ea}#agent-app#agent-app .ns-header [class*="badge"]{color:#30d158}

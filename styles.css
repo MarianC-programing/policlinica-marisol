@@ -187,3 +187,26 @@ body > dialog button { margin-right: 8px; }
 
 .chatband{--card:#fff;--text:#14122b;--muted:#43304a;--line:#f0dbe3;color:#14122b;background:linear-gradient(165deg,#f8c8b8,#f7a8c0);border-radius:30px;padding:2rem 0 .5rem}
 .mascot,.mini{height:auto;aspect-ratio:auto;object-fit:contain}
+
+/* iOS style chat */
+#agent-app#agent-app{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;background:#fff;color:#000;border:0;border-radius:38px;padding:0 0 .75rem;overflow:hidden;box-shadow:0 20px 50px #7a2b4a33}
+#agent-app#agent-app .ns-header{position:relative;justify-content:center;gap:.4rem;padding:.8rem 1rem .6rem;background:#f6f6f8;border-bottom:1px solid #d9d9de}
+#agent-app#agent-app .ns-title{flex:1 0 100%;text-align:center;font-size:.8rem;font-weight:600}
+#agent-app#agent-app .ns-title::before{content:"";display:block;width:52px;height:52px;margin:0 auto .25rem;border-radius:50%;background:#3b46f1 url(mascot.png) center/75% no-repeat}
+#agent-app#agent-app .ns-header>:not(.ns-title){font-size:.7rem;border:0;background:none;padding:0 .4rem;min-height:0}
+#agent-app#agent-app .ns-msgs{display:flex;flex-direction:column;gap:.35rem;height:24rem;background:#fff;border-radius:0;padding:1rem .9rem}
+#agent-app#agent-app .ns-msg{flex:none;align-self:flex-start;max-width:78%;margin:0;padding:.5rem .85rem;border:0;border-radius:20px;background:#e9e9eb;color:#000;font-size:1rem;line-height:1.35}
+#agent-app#agent-app .ns-msg.user{align-self:flex-end;background:#007aff;color:#fff;border-bottom-right-radius:6px}
+#agent-app#agent-app .ns-msg.bot{border-bottom-left-radius:6px}
+#agent-app#agent-app .ns-msg.ns-consent{align-self:center;max-width:92%;width:22rem;text-align:center;border-radius:16px;background:#f2f2f7;border:1px solid #d9d9de}
+#agent-app#agent-app .ns-consent button{min-height:44px;border:0;border-radius:12px;padding:0 1.2rem;background:#fff;color:#007aff;font-weight:600;cursor:pointer}
+#agent-app#agent-app .ns-inputbar{display:flex;flex-wrap:nowrap;align-items:center;gap:.4rem;padding:.5rem .75rem;border-top:1px solid #ececf0}
+#agent-app#agent-app #ns-newchat{order:-1;flex:0 0 auto;width:36px;min-height:36px;padding:0;border:0;border-radius:50%;background:#e9e9eb;color:#6d6d72;font-size:0}
+#agent-app#agent-app #ns-newchat::after{content:"+";font-size:1.5rem;line-height:1}
+#agent-app#agent-app #ns-input{flex:1 1 auto;min-height:40px;border:1px solid #c7c7cc;border-radius:22px;background:#fff;color:#000;padding:.4rem 1rem;font-size:1rem}
+#agent-app#agent-app #ns-send{flex:0 0 auto;width:36px;min-height:36px;padding:0;border:0;border-radius:50%;background:#007aff;color:#fff;font-size:0}
+#agent-app#agent-app #ns-send::after{content:"↑";font-size:1.2rem;font-weight:700}
+#agent-app#agent-app .ns-agents,#agent-app#agent-app .ns-settings{margin:.6rem .75rem 0}
+#agent-app#agent-app .ns-anode{border:0;border-radius:14px;background:#f2f2f7}
+#agent-app#agent-app .ns-settings{border:0;border-radius:14px;background:#f2f2f7}
+#agent-app#agent-app{max-width:28rem;margin-inline:auto}

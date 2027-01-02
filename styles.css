@@ -21,7 +21,7 @@ main{padding:0 .75rem}
 .one{left:4%;bottom:30%;rotate:-4deg}.two{right:4%;bottom:18%;rotate:3deg;animation-delay:1s}
 .hero small{position:absolute;bottom:.8rem;z-index:1;background:#0b0b1299;border-radius:999px;padding:.2rem .8rem}
 .plus{position:absolute;font-style:normal;font-size:3rem;color:#6ee7d8;animation:bob 6s ease-in-out infinite}
-.a{left:7%;top:12%}.b{right:9%;top:18%;color:#ff8fa8;animation-delay:1.5s}.c{left:14%;top:46%;color:#fff6;animation-delay:.7s}
+.a{left:7%;top:12%}.b{right:9%;top:18%;color:#ffd166;animation-delay:1.5s}.c{left:14%;top:46%;color:#fff6;animation-delay:.7s}
 @keyframes bob{50%{translate:0 -12px}}
 .chapter{text-align:center;padding:6rem 1rem 3rem}.chapter span{display:block;color:var(--accent)}
 .duo{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));max-width:68rem;margin:0 auto 6rem;scroll-margin-top:5rem}
@@ -192,7 +192,7 @@ body > dialog button { margin-right: 8px; }
 #agent-app#agent-app{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;background:#fff;color:#000;border:0;border-radius:38px;padding:0 0 .75rem;overflow:hidden;box-shadow:0 20px 50px #7a2b4a33}
 #agent-app#agent-app .ns-header{position:relative;justify-content:center;gap:.4rem;padding:.8rem 1rem .6rem;background:#f6f6f8;border-bottom:1px solid #d9d9de}
 #agent-app#agent-app .ns-title{flex:1 0 100%;text-align:center;font-size:.8rem;font-weight:600}
-#agent-app#agent-app .ns-title::before{content:"";display:block;width:52px;height:52px;margin:0 auto .25rem;border-radius:50%;background:#3b46f1 url(mascot.png) center/75% no-repeat}
+#agent-app#agent-app .ns-title::before{content:"";display:block;width:52px;height:52px;margin:0 auto .25rem;border-radius:50%;background:#3b46f1 url(mascot.png?v=2) center/75% no-repeat}
 #agent-app#agent-app .ns-header>:not(.ns-title){font-size:.7rem;border:0;background:none;padding:0 .4rem;min-height:0}
 #agent-app#agent-app .ns-msgs{display:flex;flex-direction:column;gap:.35rem;height:24rem;background:#fff;border-radius:0;padding:1rem .9rem}
 #agent-app#agent-app .ns-msg{flex:none;align-self:flex-start;max-width:78%;margin:0;padding:.5rem .85rem;border:0;border-radius:20px;background:#e9e9eb;color:#000;font-size:1rem;line-height:1.35}

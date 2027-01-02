@@ -210,3 +210,4 @@ body > dialog button { margin-right: 8px; }
 #agent-app#agent-app .ns-anode{border:0;border-radius:14px;background:#f2f2f7}
 #agent-app#agent-app .ns-settings{border:0;border-radius:14px;background:#f2f2f7}
 #agent-app#agent-app{max-width:28rem;margin-inline:auto}
+#agent-app#agent-app .assistant-panels>div,#agent-app#agent-app .ns-agents,#agent-app#agent-app .ns-settings{width:auto;max-width:100%;min-width:0}#agent-app#agent-app .assistant-panels>div:not(:first-child){padding-inline:0}#agent-app#agent-app #ns-anodes,#agent-app#agent-app .ns-anode{min-width:0;max-width:100%;flex-basis:100%}

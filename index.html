@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233b46f1'/><path d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='white'/></svg>">
+<title>Marisol Clinic: ask for your visit</title>
+<meta name="description" content="A fictional clinic: book a visit yourself or ask an in-browser assistant. Demo data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#how">Skip to booking</a>
+<nav class="nav" aria-label="Main"><strong>✚ marisol</strong><span><a class="pill ghost" href="#assistant">Ask Mari</a> <a class="pill" href="#how">Book a visit</a></span></nav>
+<main>
+<header class="panel blue hero">
+  <i class="plus a">✚</i><i class="plus b">✚</i><i class="plus c">✚</i>
+  <h1>Your clinic visit,<br>just ask<br>for it</h1>
+  <p class="bubble one"><b>Sam</b> anything free on Monday?</p>
+  <p class="bubble two"><b>Mari</b> 07:00 at the lab. You confirm, I book.</p>
+  <img class="mascot" src="mascot.png?v=2" alt="Mari, the clinic mascot">
+  <small>Fictional demo clinic · scroll for more</small>
+</header>
+
+<h2 class="chapter">Pick a time<span>or let Mari do it</span></h2>
+<section id="how" class="duo">
+  <aside class="card dark">
+    <img class="mini" src="mascot.png?v=2" alt="">
+    <h3>Next free times</h3><ul id="next"></ul>
+    <h3>Your appointments</h3><ul id="bookings"></ul>
+  </aside>
+  <form id="booking" class="card dark">
+    <fieldset><legend>1. Service</legend><div id="specialties" class="choices"></div></fieldset>
+    <fieldset><legend>2. Day and time</legend><label>Day <select id="day"></select></label><div id="times" class="choices"></div></fieldset>
+    <fieldset><legend>3. Confirm</legend><label>Your name (invented) <input id="name" required minlength="2" maxlength="60" autocomplete="off"></label><button class="pill">Book appointment</button></fieldset>
+    <p id="message" role="status"></p>
+  </form>
+</section>
+
+<section id="why" class="panel violet">
+  <h2><s>A phone queue</s><br>Two sites,<br>one answer</h2>
+  <ol class="floats">
+    <li><b>01 You ask</b>The clinic agent reads its schedule.</li>
+    <li><b>02 You allow</b>You see the question before Sample Lab gets it.</li>
+    <li><b>03 You confirm</b>Nothing is booked without your yes.</li>
+  </ol>
+</section>
+
+<div class="chatband">
+<p class="privacy"><strong>Privacy:</strong> this chat goes to an outside AI provider that may keep it. Use an invented name and no health details.</p>
+<div class="wrap chatwrap">
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the clinic <em>assistant.</em></h2>
+  <p>Ask about fees and free times, or have it book for you.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+</div>
+<div class="wrap prompts"><button type="button" data-prompt="How do I prepare for a lipid panel?">How do I prepare for a lipid panel?</button><button type="button" data-prompt="Book a lab visit for Monday morning">Book a lab visit for Monday morning</button><button type="button" data-prompt="How much is cardiology?">How much is cardiology?</button></div>
+</div>
+
+<h2 class="chapter">You ask<span>you stay in control</span></h2>
+<section id="faq" class="faq">
+  <details open><summary>Is any of this real?</summary><p>No. The clinic, lab, doctors and prices are invented.</p></details>
+  <details><summary>What does the assistant send?</summary><p>Your chat, the schedule and booking times go to the model provider you choose. Names saved with bookings are not sent back. The free default model logs prompts.</p></details>
+  <details><summary>What goes to Sample Lab?</summary><p>One question, only if you allow it.</p></details>
+  <details><summary>Are bookings saved?</summary><p>Only while this page stays open.</p></details>
+</section>
+
+<section class="panel blue end">
+  <h2>Meet<br>your<br>clinic</h2>
+  <p><a class="pill" href="#assistant">Ask Mari</a> <a class="pill ghost" href="#how">Book a visit</a></p>
+  <img class="mascot" src="mascot.png?v=2" alt="">
+</section>
+</main>
+<footer><strong>✚ marisol</strong><a href="https://github.com/MarianC-programing/policlinica-marisol">Source code</a><span>Demo, not a real clinic</span></footer>
+<script type="module" src="ui.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

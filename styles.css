@@ -1,0 +1,232 @@
+:root{color-scheme:dark;--bg:#0b0b12;--card:#17172a;--text:#fff;--muted:#b9b9d3;--accent:#8f96ff;--line:#2d2d49;--band:#0b0b12}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 Nunito,system-ui,sans-serif}
+a{color:var(--accent)}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;margin:0}
+h1{font-size:clamp(3.4rem,11vw,8.5rem)}h2{font-size:clamp(2.6rem,7vw,5.5rem)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:9;background:#fff;color:#000;padding:.5rem}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem 1rem;background:#0b0b12ee;font-size:1.1rem}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 1.3rem;border:0;border-radius:999px;background:#fff;color:#14122b;font:800 .95rem Nunito,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}
+.pill.ghost{background:#ffffff26;color:#fff}
+main{padding:0 .75rem}
+.panel{position:relative;overflow:hidden;border-radius:30px;padding:4rem 1.25rem;text-align:center}
+.blue{background:linear-gradient(170deg,#2a31d8,#4f63ff)}
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center}
+.mascot{width:clamp(13rem,28vw,20rem);aspect-ratio:200/220;margin-top:1.5rem;animation:bob 4s ease-in-out infinite}
+.hero .mascot{margin-bottom:-4rem}
+.bubble{position:absolute;max-width:15rem;margin:0;padding:.6rem 1rem;border-radius:20px;background:#fff;color:#14122b;text-align:left;font-size:.9rem;box-shadow:0 12px 30px #0004;animation:bob 5s ease-in-out infinite}
+.bubble b{display:block;color:#3b46f1}
+.one{left:4%;bottom:30%;rotate:-4deg}.two{right:4%;bottom:18%;rotate:3deg;animation-delay:1s}
+.hero small{position:absolute;bottom:.8rem;z-index:1;background:#0b0b1299;border-radius:999px;padding:.2rem .8rem}
+.plus{position:absolute;font-style:normal;font-size:3rem;color:#6ee7d8;animation:bob 6s ease-in-out infinite}
+.a{left:7%;top:12%}.b{right:9%;top:18%;color:#ffd166;animation-delay:1.5s}.c{left:14%;top:46%;color:#fff6;animation-delay:.7s}
+@keyframes bob{50%{translate:0 -12px}}
+.chapter{text-align:center;padding:6rem 1rem 3rem}.chapter span{display:block;color:var(--accent)}
+.duo{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));max-width:68rem;margin:0 auto 6rem;scroll-margin-top:5rem}
+.card{border-radius:26px;padding:1.5rem;min-width:0}
+.dark{background:var(--card);border:1px solid var(--line)}
+.mini{display:block;width:9rem;height:10rem;margin:0 auto}
+ul{list-style:none;padding:0;margin:0}
+#next li,#bookings li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:.7rem .9rem;margin-bottom:.5rem;border-radius:16px;background:#ffffff0d}
+fieldset{border:0;padding:0;margin:0 0 1.5rem;min-width:0}
+legend{font:1.5rem Anton,Impact,sans-serif;text-transform:uppercase}
+.choices{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.35rem .9rem;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.choice:has(:checked){background:#3b46f1;border-color:#8f96ff}
+.choice input{accent-color:#fff}
+#day,#name{display:block;width:100%;min-height:46px;margin:.3rem 0 1rem;padding:.5rem 1rem;border-radius:14px;border:1px solid var(--line);background:#0b0b12;color:#fff;font:inherit}
+.btn.ghost{min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid var(--accent);background:none;color:#fff;cursor:pointer}
+.violet{background:linear-gradient(160deg,#6c5ce7,#b9a8f5);color:#14122b}
+.violet h2{color:#fff}.violet s{font-size:.45em;opacity:.75}
+.floats{list-style:none;padding:0;margin:3rem auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem}
+.floats li{width:15rem;padding:1.25rem;border-radius:24px;background:#fff;text-align:left;box-shadow:0 18px 40px #2b1c7a44;rotate:-3deg}
+.floats li:nth-child(2){rotate:2deg;translate:0 1rem}.floats li:nth-child(3){rotate:-1deg}
+.floats b{display:block;font:1.6rem Anton,Impact,sans-serif;text-transform:uppercase;color:#3b46f1}
+.faq{max-width:46rem;margin:0 auto 6rem}
+details{background:var(--card);border-radius:20px;padding:0 1.25rem;margin-bottom:.6rem}
+summary{cursor:pointer;padding:1rem 0;font-weight:800}
+.end .mascot{display:block;margin:1rem auto -4rem}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:1.5rem;color:var(--muted)}
+:focus-visible{outline:3px solid #6ee7d8;outline-offset:2px}
+@media(max-width:46rem){.bubble{position:static;margin:1rem auto 0}.hero .mascot{order:1}.plus.c{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+/* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
+.assistant { margin-top: 48px; }
+
+/* The runtime reads these variables for its chat, settings and agent panels.
+   The chat background below also uses --ns-bg. White text sits on --ns-primary (the
+   visitor's messages, Send, and the chat form and settings buttons) and on --ns-accent
+   (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
+   --ns-accent also underlines the chat header. */
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #1f2328;
+  --ns-primary: #2563eb;
+  --ns-accent: #2563eb;
+  --ns-border: #d0d7de;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f6f8fa;
+  --ns-muted: #59636e;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no
+   empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+#agent-app .ns-consent { background: #fffbeb; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+/* site.js's dialog: the details in two columns, and a plain decline button, so the two
+   choices do not look the same. */
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  /* On a phone, each detail goes under its label, so an email is not split. */
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
+
+#assistant { --ns-primary: #3b46f1; --ns-accent: #3b46f1; }
+#agent-app { color-scheme: light; background: #fff; color: #14122b; border-radius: 16px; padding: .75rem; }
+/* Assistant: one centred chat card */
+.chatband{background:var(--band);padding-bottom:1rem}
+.prompts{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding-top:2.5rem}
+.prompts button{min-height:44px;padding:.4rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;cursor:pointer}
+.prompts button:hover{border-color:var(--accent)}
+#assistant{max-width:48rem;margin:0 auto;padding-block:1.5rem 2rem}
+#assistant>h2{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.5rem}
+#assistant>p{text-align:center;color:var(--muted);font-size:.85rem;margin:.25rem 0}
+#agent-app#agent-app{border:1px solid var(--line);border-radius:24px;padding:1rem;margin-top:1.25rem}
+#agent-app .assistant-panels{display:flex;flex-direction:column;gap:.75rem}
+#agent-app .assistant-panels>div{width:100%;min-width:0}
+#agent-app .ns-chat{border:0;box-shadow:none}
+#agent-app .ns-action-status,#agent-app .ns-agents h3,#agent-app #ns-status{display:none}
+#agent-app .ns-agents{border:0;padding:0;background:none}
+#agent-app #ns-anodes{display:flex;flex-wrap:wrap;gap:.5rem}
+#agent-app .ns-anode{flex:1 1 14rem;margin:0;border-radius:999px;overflow:hidden}
+#agent-app .ns-msgs{height:22rem;min-height:0;background:#f7f6fc;border-radius:16px;padding:1rem}
+#agent-app .ns-msg{border-radius:18px}
+#agent-app .ns-inputbar{display:flex;gap:.5rem;border:0;padding:.75rem 0 0}
+#agent-app #ns-input{flex:1;min-width:0;min-height:48px;border-radius:999px;padding-inline:1.2rem}
+#agent-app #ns-send,#agent-app #ns-newchat{border-radius:999px;min-height:48px}
+#agent-app .ns-settings{border:1px solid #e8e7ee;border-radius:16px;padding:.75rem 1rem;margin-top:.75rem}
+#agent-app .ns-key-help,#agent-app .ns-otari-key,#agent-app #ns-connect-otari,#agent-app #ns-connect-otari-eu,#agent-app .ns-start-actions span{display:none}
+#agent-app #ns-connect-openrouter{border-radius:999px;min-height:44px}
+/* Steps */
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.flow li{background:var(--card);padding:1.5rem}.flow code{color:var(--accent)}.flow p{color:var(--muted);margin:0}
+.prompts{padding:0 1rem 1.5rem}.chatband{padding-top:1.5rem}
+#agent-app .ns-msgs{height:18rem}#agent-app .ns-inputbar{padding:.75rem 4px 4px}
+#agent-app summary::after{content:none}
+#agent-app .ns-settings-body>.ns-hint:not(#ns-profile-hint),#agent-app #ns-profile-hint.warn{display:none}
+#agent-app #ns-apply,#agent-app #ns-connect-openrouter{border-radius:999px;min-height:44px;padding-inline:1.2rem}
+@media(max-width:36rem){#agent-app .ns-inputbar{flex-wrap:wrap}#agent-app #ns-input{flex:1 0 100%}#agent-app #ns-send,#agent-app #ns-newchat{flex:1}}
+.privacy{max-width:48rem;margin:0 auto;padding:0 1.25rem;text-align:center}
+
+.chatband{--card:#fff;--text:#14122b;--muted:#43304a;--line:#f0dbe3;color:#14122b;background:linear-gradient(165deg,#f8c8b8,#f7a8c0);border-radius:30px;padding:2rem 0 .5rem}
+.mascot,.mini{height:auto;aspect-ratio:auto;object-fit:contain}
+
+/* iOS style chat */
+#agent-app#agent-app{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;background:#fff;color:#000;border:0;border-radius:38px;padding:0 0 .75rem;overflow:hidden;box-shadow:0 20px 50px #7a2b4a33}
+#agent-app#agent-app .ns-header{position:relative;justify-content:center;gap:.4rem;padding:.8rem 1rem .6rem;background:#f6f6f8;border-bottom:1px solid #d9d9de}
+#agent-app#agent-app .ns-title{flex:1 0 100%;text-align:center;font-size:.8rem;font-weight:600}
+#agent-app#agent-app .ns-title::before{content:"";display:block;width:52px;height:52px;margin:0 auto .25rem;border-radius:50%;background:#3b46f1 url(mascot.png?v=2) center/75% no-repeat}
+#agent-app#agent-app .ns-header>:not(.ns-title){font-size:.7rem;border:0;background:none;padding:0 .4rem;min-height:0}
+#agent-app#agent-app .ns-msgs{display:flex;flex-direction:column;gap:.35rem;height:24rem;background:#fff;border-radius:0;padding:1rem .9rem}
+#agent-app#agent-app .ns-msg{flex:none;align-self:flex-start;max-width:78%;margin:0;padding:.5rem .85rem;border:0;border-radius:20px;background:#e9e9eb;color:#000;font-size:1rem;line-height:1.35}
+#agent-app#agent-app .ns-msg.user{align-self:flex-end;background:#007aff;color:#fff;border-bottom-right-radius:6px}
+#agent-app#agent-app .ns-msg.bot{border-bottom-left-radius:6px}
+#agent-app#agent-app .ns-msg.ns-consent{align-self:center;max-width:92%;width:22rem;text-align:center;border-radius:16px;background:#f2f2f7;border:1px solid #d9d9de}
+#agent-app#agent-app .ns-consent button{min-height:44px;border:0;border-radius:12px;padding:0 1.2rem;background:#fff;color:#007aff;font-weight:600;cursor:pointer}
+#agent-app#agent-app .ns-inputbar{display:flex;flex-wrap:nowrap;align-items:center;gap:.4rem;padding:.5rem .75rem;border-top:1px solid #ececf0}
+#agent-app#agent-app #ns-newchat{order:-1;flex:0 0 auto;width:36px;min-height:36px;padding:0;border:0;border-radius:50%;background:#e9e9eb;color:#6d6d72;font-size:0}
+#agent-app#agent-app #ns-newchat::after{content:"+";font-size:1.5rem;line-height:1}
+#agent-app#agent-app #ns-input{flex:1 1 auto;min-height:40px;border:1px solid #c7c7cc;border-radius:22px;background:#fff;color:#000;padding:.4rem 1rem;font-size:1rem}
+#agent-app#agent-app #ns-send{flex:0 0 auto;width:36px;min-height:36px;padding:0;border:0;border-radius:50%;background:#007aff;color:#fff;font-size:0}
+#agent-app#agent-app #ns-send::after{content:"↑";font-size:1.2rem;font-weight:700}
+#agent-app#agent-app .ns-agents,#agent-app#agent-app .ns-settings{margin:.6rem .75rem 0}
+#agent-app#agent-app .ns-anode{border:0;border-radius:14px;background:#f2f2f7}
+#agent-app#agent-app .ns-settings{border:0;border-radius:14px;background:#f2f2f7}
+#agent-app#agent-app{max-width:28rem;margin-inline:auto}
+#agent-app#agent-app .assistant-panels>div,#agent-app#agent-app .ns-agents,#agent-app#agent-app .ns-settings{width:auto;max-width:100%;min-width:0}#agent-app#agent-app .assistant-panels>div:not(:first-child){padding-inline:0}#agent-app#agent-app #ns-anodes,#agent-app#agent-app .ns-anode{min-width:0;max-width:100%;flex-basis:100%}
+
+/* Chat: bigger, dark */
+#agent-app#agent-app{color-scheme:dark;max-width:38rem;background:#000;color:#f2f2f7;box-shadow:0 24px 60px #3a102466}
+#agent-app#agent-app .ns-header{background:#1c1c1e;border-bottom-color:#2c2c2e}
+#agent-app#agent-app .ns-header *{color:#f2f2f7}
+#agent-app#agent-app .ns-msgs{height:32rem;background:#000}
+#agent-app#agent-app .ns-msg{background:#26262a;color:#f2f2f7}
+#agent-app#agent-app .ns-msg:not(.user) *{color:inherit}
+#agent-app#agent-app .ns-msg.user{background:#0a84ff;color:#fff}
+#agent-app#agent-app .ns-msg.ns-consent{background:#1c1c1e;border-color:#3a3a3c}
+#agent-app#agent-app .ns-consent button{background:#2c2c2e;color:#5eb1ff}
+#agent-app#agent-app .ns-inputbar{background:#000;border-top-color:#2c2c2e}
+#agent-app#agent-app #ns-input{background:#1c1c1e;border-color:#3a3a3c;color:#fff}
+#agent-app#agent-app #ns-newchat{background:#2c2c2e;color:#aeaeb2}
+#agent-app#agent-app .ns-anode,#agent-app#agent-app .ns-settings{background:#1c1c1e}
+#agent-app#agent-app .ns-anode *,#agent-app#agent-app .ns-settings *:not(button){color:#e5e5ea}
+#agent-app#agent-app .ns-settings input,#agent-app#agent-app .ns-settings select,#agent-app#agent-app .ns-settings textarea{background:#2c2c2e;border:1px solid #3a3a3c;color:#fff}
+#agent-app#agent-app .ns-settings a{color:#5eb1ff}
+#agent-app#agent-app .ns-chat,#agent-app#agent-app .assistant-panels>div:first-child{background:#000}#agent-app#agent-app summary{background:transparent;color:#e5e5ea}#agent-app#agent-app .ns-header [class*="badge"]{color:#30d158}

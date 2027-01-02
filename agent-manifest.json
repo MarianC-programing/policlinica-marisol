@@ -1,0 +1,46 @@
+{
+  "brand": "Marisol Clinic Assistant",
+  "networks": [
+    {
+      "name": "marisol_clinic",
+      "front_man": "reception",
+      "hocon": "./marisol_clinic.network.json",
+      "description": "Ask about free times at this fictional clinic and book one.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "How much is a cardiology visit and when is the next free time?",
+        "Book the first pediatrics time for Sam",
+        "Cancel my appointment",
+        "Can you tell me what my symptoms mean?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": ["https://relaxed-croquembouche-1e26ee.netlify.app"],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Calls only the sites in allowed_peers, after the visitor agrees." },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "marisol_clinic",
+    "front_man": "reception",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#5b3bb8" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "marisol_clinic", "front_man": "reception", "aliases": ["marisol_clinic", "reception"], "url": "marisol_clinic" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_schedule", "book_appointment", "cancel_appointment"]
+  }
+}

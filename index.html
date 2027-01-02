@@ -3,39 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235b45e0'/><path d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='white'/></svg>">
-<title>Marisol Polyclinic: book a visit or ask for one</title>
-<meta name="description" content="A fictional polyclinic where you book a visit yourself or ask an in-browser assistant. Demo data only.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233b46f1'/><path d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='white'/></svg>">
+<title>Marisol Clinic: ask for your visit</title>
+<meta name="description" content="A fictional clinic: book a visit yourself or ask an in-browser assistant. Demo data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mari" viewBox="0 0 200 220">
+    <path d="M30 120c0-52 28-82 70-82s70 30 70 82v70c0 14-12 22-26 22H56c-14 0-26-8-26-22z" fill="#6ee7d8"/>
+    <path d="M42 70C46 30 72 12 100 12s54 18 58 58c-36-14-80-14-116 0z" fill="#fff"/>
+    <path d="M92 26h16v11h11v16h-11v11H92V53H81V37h11z" fill="#ff5d7a"/>
+    <circle cx="72" cy="112" r="15" fill="#fff"/><circle cx="128" cy="112" r="15" fill="#fff"/>
+    <circle cx="75" cy="114" r="7" fill="#14122b"/><circle cx="125" cy="114" r="7" fill="#14122b"/>
+    <path d="M80 142q20 18 40 0" fill="none" stroke="#14122b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M58 158c0 46 60 46 60 12M142 158v14" fill="none" stroke="#2b2f8f" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="142" cy="182" r="11" fill="#fff" stroke="#2b2f8f" stroke-width="6"/>
+  </symbol>
+</svg>
 <a class="skip" href="#how">Skip to booking</a>
-<nav class="nav" aria-label="Main"><div class="wrap">
-  <strong class="brand"><span aria-hidden="true">✚</span> Marisol</strong>
-  <span class="links"><a href="#why">How it works</a><a href="#how">Booking</a><a href="#faq">FAQ</a></span>
-  <span><a href="#assistant" class="quiet">Assistant</a> <a class="btn" href="#how">Book a visit</a></span>
-</div></nav>
+<nav class="nav" aria-label="Main"><strong>✚ marisol</strong><span><a class="pill ghost" href="#assistant">Ask Mari</a> <a class="pill" href="#how">Book a visit</a></span></nav>
 <main>
-<div class="wrap split hero">
-  <div>
-    <p class="eyebrow">Fictional demo clinic</p>
-    <h1>Just <em>ask</em>, and your visit is ready.</h1>
-    <p class="lead">Book it yourself or tell the assistant.<br>It confirms with you first.</p>
-    <p class="muted">Two agent networks run in your browser: one for the clinic and one for a separate sample lab.</p>
-    <p><a class="btn" href="#how">Book a visit</a> <a class="btn ghost" href="#assistant">Ask the assistant</a></p>
-  </div>
-  <div>
-    <svg class="art" viewBox="0 0 420 300" role="img" aria-label="Layers: the page, its agents and the sample lab">
-      <g fill="var(--card)" stroke="var(--accent)" stroke-width="1.6">
-        <path d="M150 190l120 50-120 50-120-50z"/><path d="M150 120l120 50-120 50-120-50z"/><path d="M150 50l120 50-120 50-120-50z"/>
-        <path d="M110 92l40-17 40 17-40 17zM285 100h50M285 170h50M285 240h50" />
-      </g>
-      <g font-family="ui-monospace,monospace" font-size="13" fill="var(--text)"><text x="342" y="104">page</text><text x="342" y="174">agents</text><text x="342" y="244">lab site</text></g>
-    </svg>
-    <p class="pills"><span class="on">01 Ask</span><span>02 Check</span><span>03 Confirm</span><span>04 Booked</span></p>
-  </div>
-</div>
-<div class="chatband"><p class="privacy"><strong>Privacy:</strong> this chat goes to an outside AI provider that may keep it. Use an invented name and no health details.</p>
+<header class="panel blue hero">
+  <i class="plus a">✚</i><i class="plus b">✚</i><i class="plus c">✚</i>
+  <h1>Your clinic visit,<br>just ask<br>for it</h1>
+  <p class="bubble one"><b>Sam</b> anything free on Monday?</p>
+  <p class="bubble two"><b>Mari</b> 07:00 at the lab. You confirm, I book.</p>
+  <svg class="mascot" role="img" aria-label="Mari, the clinic mascot"><use href="#mari"/></svg>
+  <small>Fictional demo clinic · scroll for more</small>
+</header>
+
+<h2 class="chapter">Pick a time<span>or let Mari do it</span></h2>
+<section id="how" class="duo">
+  <aside class="card dark">
+    <svg class="mini" aria-hidden="true"><use href="#mari"/></svg>
+    <h3>Next free times</h3><ul id="next"></ul>
+    <h3>Your appointments</h3><ul id="bookings"></ul>
+  </aside>
+  <form id="booking" class="card dark">
+    <fieldset><legend>1. Service</legend><div id="specialties" class="choices"></div></fieldset>
+    <fieldset><legend>2. Day and time</legend><label>Day <select id="day"></select></label><div id="times" class="choices"></div></fieldset>
+    <fieldset><legend>3. Confirm</legend><label>Your name (invented) <input id="name" required minlength="2" maxlength="60" autocomplete="off"></label><button class="pill">Book appointment</button></fieldset>
+    <p id="message" role="status"></p>
+  </form>
+</section>
+
+<section id="why" class="panel violet">
+  <h2><s>A phone queue</s><br>Two sites,<br>one answer</h2>
+  <ol class="floats">
+    <li><b>01 You ask</b>The clinic agent reads its schedule.</li>
+    <li><b>02 You allow</b>You see the question before Sample Lab gets it.</li>
+    <li><b>03 You confirm</b>Nothing is booked without your yes.</li>
+  </ol>
+</section>
+
+<div class="chatband">
+<p class="privacy"><strong>Privacy:</strong> this chat goes to an outside AI provider that may keep it. Use an invented name and no health details.</p>
 <div class="wrap chatwrap">
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
   <h2 id="assistant-heading">Ask the clinic <em>assistant.</em></h2>
@@ -52,34 +77,24 @@
   </div>
 </section>
 </div>
-<div class="wrap prompts"><button type="button" data-prompt="How do I prepare for a lipid panel?">How do I prepare for a lipid panel?</button><button type="button" data-prompt="Book a lab visit for Monday morning">Book a lab visit for Monday morning</button><button type="button" data-prompt="How much is cardiology?">How much is cardiology?</button></div></div>
-<section id="how" class="wrap">
-  <div class="head"><h2>Book in <em>three steps.</em></h2><p>Or let the assistant do them with you.</p></div>
-  <div class="split top">
-    <form id="booking">
-      <fieldset><legend><code>01</code> Service</legend><div id="specialties" class="choices"></div></fieldset>
-      <fieldset><legend><code>02</code> Day and time</legend><label>Day <select id="day"></select></label><div id="times" class="choices"></div></fieldset>
-      <fieldset><legend><code>03</code> Confirm</legend><label>Your name <input id="name" required minlength="2" maxlength="60" autocomplete="off"></label><button class="btn">Book appointment</button></fieldset>
-      <p id="message" role="status"></p>
-    </form>
-    <aside class="terminal"><h3>next free times</h3><ul id="next"></ul><h3>your appointments</h3><ul id="bookings"></ul></aside>
-  </div>
-</section>
-<section id="why" class="wrap">
-  <div class="head"><h2>Two sites, <em>one answer.</em></h2><p>The lab is a separate website with its own agent.</p></div>
-  <ol class="flow"><li><code>01</code><h3>You ask</h3><p>The clinic agent reads its own schedule.</p></li><li><code>02</code><h3>You allow</h3><p>You see the question before it leaves for Sample Lab.</p></li><li><code>03</code><h3>You confirm</h3><p>Nothing is booked without your yes.</p></li></ol>
-</section>
-<section id="faq" class="wrap">
-  <div class="head"><h2>Answers to your <em>questions</em></h2><p>Everything here is a demo.</p></div>
+<div class="wrap prompts"><button type="button" data-prompt="How do I prepare for a lipid panel?">How do I prepare for a lipid panel?</button><button type="button" data-prompt="Book a lab visit for Monday morning">Book a lab visit for Monday morning</button><button type="button" data-prompt="How much is cardiology?">How much is cardiology?</button></div>
+</div>
+
+<h2 class="chapter">You ask<span>you stay in control</span></h2>
+<section id="faq" class="faq">
   <details open><summary>Is any of this real?</summary><p>No. The clinic, lab, doctors and prices are invented.</p></details>
-  <details><summary>Do I need an account?</summary><p>Booking needs none. The assistant needs a model provider key or an OpenRouter sign-in.</p></details>
-  <details><summary>What does the assistant send?</summary><p>What you type in the chat, the schedule and your booking times go to the model provider you choose. Names saved with bookings are not sent back to it. The free default model logs prompts and may use them to improve its provider’s products, so use an invented name and no health details.</p></details>
+  <details><summary>What does the assistant send?</summary><p>Your chat, the schedule and booking times go to the model provider you choose. Names saved with bookings are not sent back. The free default model logs prompts.</p></details>
   <details><summary>What goes to Sample Lab?</summary><p>One question, only if you allow it.</p></details>
-  <details><summary>Are bookings saved?</summary><p>Only while the page stays open.</p></details>
-  <details><summary>How do I prepare for a test?</summary><p>Ask the assistant and allow it to contact Sample Lab.</p></details>
+  <details><summary>Are bookings saved?</summary><p>Only while this page stays open.</p></details>
+</section>
+
+<section class="panel blue end">
+  <h2>Meet<br>your<br>clinic</h2>
+  <p><a class="pill" href="#assistant">Ask Mari</a> <a class="pill ghost" href="#how">Book a visit</a></p>
+  <svg class="mascot" aria-hidden="true"><use href="#mari"/></svg>
 </section>
 </main>
-<footer class="wrap"><strong class="brand">✚ Marisol</strong><p class="muted">A fictional polyclinic built for the Open Agentic Web Challenge.</p><p><a href="#why">Features</a> · <a href="#how">Booking</a> · <a href="#faq">FAQ</a> · <a href="https://github.com/MarianC-programing/policlinica-marisol">Source code</a></p></footer>
+<footer><strong>✚ marisol</strong><a href="https://github.com/MarianC-programing/policlinica-marisol">Source code</a><span>Demo, not a real clinic</span></footer>
 <script type="module" src="ui.js"></script>
 <script type="module" src="site.js"></script>
 </body>
